@@ -5,7 +5,7 @@
 #include "console/MainMenu.h"
 
 // Tokenizes input, checks syntax, and dispatches to MainMenu.
-// Before "initialize", only "initialize" and "exit" are recognized.
+// Before "initialize", only the initialization command is recognized.
 class CommandInterpreter {
 public:
     explicit CommandInterpreter(AppContext& ctx);

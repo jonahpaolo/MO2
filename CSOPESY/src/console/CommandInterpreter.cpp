@@ -49,8 +49,8 @@ void CommandInterpreter::handleScreen(const std::vector<std::string>& args, cons
         if (args.size() < 2) { ConsoleUI::println(SCREEN_USAGE); return; }
         menu.screenResume(args[1]);
     } else if (flag == "-s") {
-        if (args.size() < 2) { ConsoleUI::println(SCREEN_USAGE); return; }
-        menu.screenCreate(args[1], args.size() >= 3 ? args[2] : "");   // size optional: random if missing
+        if (args.size() < 3) { ConsoleUI::println(SCREEN_USAGE); return; }
+        menu.screenCreate(args[1], args[2]);
     } else if (flag == "-c") {
         handleScreenCustom(rawInput);
     } else {
@@ -115,13 +115,6 @@ void CommandInterpreter::execute(const std::string& input) {
     std::replace(cmd.begin(), cmd.end(), '_', '-');   // scheduler_start == scheduler-start
     const std::vector<std::string> args(tokens.begin() + 1, tokens.end());
 
-    // "exit" is always allowed.
-    if (cmd == "exit") {
-        if (requireNoArgs(cmd, args)) menu.exitConsole();
-        return;
-    }
-
-    // Nothing but "initialize" and "exit" works until initialize has been run.
     if (!ctx.initialized) {
         if (cmd == "initialize") {
             menu.initialize(args.empty() ? "" : args[0]);   // optional: initialize <path to config>
@@ -133,6 +126,8 @@ void CommandInterpreter::execute(const std::string& input) {
 
     if (cmd == "initialize") {
         ConsoleUI::println("Already initialized.");
+    } else if (cmd == "exit") {
+        if (requireNoArgs(cmd, args)) menu.exitConsole();
     } else if (cmd == "screen") {
         handleScreen(args, input);
     } else if (cmd == "scheduler-start" || cmd == "scheduler-test") {   // scheduler-test: former name

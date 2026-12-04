@@ -96,10 +96,8 @@ void printPrompt() { std::cout << "root:\\> " << std::flush; }
 void print(const std::string& s)   { std::cout << s << std::flush; }
 void println(const std::string& s) { std::cout << s << '\n'; }
  
-std::string readLine() {
-    std::string line;
-    if (!std::getline(std::cin, line)) return "exit";   // EOF: avoid an endless prompt loop
-    return line;
+bool readLine(std::string& line) {
+    return static_cast<bool>(std::getline(std::cin, line));
 }
  
 } // namespace ConsoleUI

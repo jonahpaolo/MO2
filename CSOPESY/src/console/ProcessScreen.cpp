@@ -14,7 +14,8 @@ void ProcessScreen::run() {
 
     while (true) {
         ConsoleUI::printPrompt();
-        const std::string input = ConsoleUI::readLine();
+        std::string input;
+        if (!ConsoleUI::readLine(input)) return;
 
         // First word only, case-insensitive, '_' == '-' (same rules as the main menu).
         std::istringstream iss(input);

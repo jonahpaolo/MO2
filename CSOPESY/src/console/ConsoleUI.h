@@ -10,5 +10,5 @@ namespace ConsoleUI {
     void        print(const std::string& s);
     void        println(const std::string& s = "");
     std::string colorize(const std::string& text, Color c);   // wraps text in ANSI color codes
-    std::string readLine();                          // returns "exit" on end-of-input (Ctrl+D / piped input ends)
+    bool        readLine(std::string& line);            // false when the input stream closes
 }

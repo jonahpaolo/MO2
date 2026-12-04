@@ -1,7 +1,6 @@
 #include "console/MainMenu.h"
 #include "console/ConsoleUI.h"
 #include "console/ProcessScreen.h"
-#include "process/InstructionGenerator.h"
 #include "process/InstructionParser.h"
 #include "util/NumberParse.h"
 #include "report/MemoryReport.h"
@@ -141,11 +140,7 @@ bool MainMenu::parseMemorySize(const std::string& text, uint64_t& out) const {
 
 void MainMenu::screenCreate(const std::string& name, const std::string& memorySize) {
     uint64_t size = 0;
-    if (memorySize.empty()) {   // old MO1 form "screen -s <name>": roll a size like scheduler-start
-        size = InstructionGenerator::randomMemorySize(ctx.config.minMemPerProc, ctx.config.maxMemPerProc);
-    } else if (!parseMemorySize(memorySize, size)) {
-        return;
-    }
+    if (!parseMemorySize(memorySize, size)) return;
     if (ctx.table.isActive(name)) {
         ConsoleUI::println("Process " + name + " already exists.");
         return;

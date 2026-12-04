@@ -1,6 +1,7 @@
 #include "console/AppContext.h"
 #include "console/CommandInterpreter.h"
 #include "console/ConsoleUI.h"
+#include "console/MainMenu.h"
 
 // The CPU tick loop is started by "initialize" (see Scheduler::clockLoop).
 int main() {
@@ -10,7 +11,12 @@ int main() {
     ConsoleUI::printBanner();
     while (ctx.running) {
         ConsoleUI::printPrompt();
-        interpreter.execute(ConsoleUI::readLine());
+        std::string input;
+        if (!ConsoleUI::readLine(input)) {
+            MainMenu(ctx).exitConsole();
+            break;
+        }
+        interpreter.execute(input);
     }
     return 0;
 }
